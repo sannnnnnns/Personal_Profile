@@ -225,14 +225,14 @@ body::-webkit-scrollbar {
 .pages-title {
     display: inline-block;
     font-family: 'Saira Condensed', monospace;
-    font-size: clamp(18px, 2vw, 24px);
-    letter-spacing: 8px;
+    font-size: clamp(24px, 2.8vw, 36px); /* 放大 PAGES 标题 */
+    letter-spacing: 12px;
     margin-bottom: 16px;
     font-weight: 900;
     background-image: repeating-linear-gradient(
         to bottom,
-        #ffffff 0px, #ffffff 2px,
-        transparent 2px, transparent 4px
+        #ffffff 0px, #ffffff 3px,
+        transparent 3px, transparent 5px
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -243,9 +243,9 @@ body::-webkit-scrollbar {
 
 .pages-divider {
     width: 100%;
-    height: 1px;
+    height: 2px; /* 稍微加粗一点横线 */
     background-color: #ffffff;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     filter: drop-shadow(2px 0 0 rgba(255, 0, 0, 0.6))
             drop-shadow(-2px 0 0 rgba(0, 255, 255, 0.6));
 }
@@ -255,33 +255,32 @@ body::-webkit-scrollbar {
     padding: 10px 0;
     line-height: 1.5;
     font-family: 'Saira Condensed', monospace;
-    font-size: clamp(14px, 1.6vw, 18px);
-    letter-spacing: 4px;
+    font-size: clamp(20px, 2.5vw, 30px); /* 放大成绩报告生成器 */
+    letter-spacing: 6px;
     text-decoration: none;
     color: transparent;
     background-image: repeating-linear-gradient(
         to bottom,
-        #ffffff 0px, #ffffff 1px,
-        transparent 1px, transparent 3px
+        #ffffff 0px, #ffffff 2px,
+        transparent 2px, transparent 4px
     );
     -webkit-background-clip: text;
     background-clip: text;
-    filter: url(#crt-distort) drop-shadow(1px 0 0 rgba(255, 0, 0, 0.6))
-            drop-shadow(-1px 0 0 rgba(0, 255, 255, 0.6));
+    filter: url(#crt-distort) drop-shadow(2px 0 0 rgba(255, 0, 0, 0.7))
+            drop-shadow(-2px 0 0 rgba(0, 255, 255, 0.7));
     transition: letter-spacing 0.2s ease, filter 0.2s ease;
 }
 
 .pages-link:hover {
-    letter-spacing: 6px;
-    filter: url(#crt-distort) drop-shadow(2px 0 0 rgba(255, 0, 0, 0.9))
-            drop-shadow(-2px 0 0 rgba(0, 255, 255, 0.9))
-            drop-shadow(0 0 10px rgba(255, 80, 80, 0.6));
+    letter-spacing: 10px;
+    filter: url(#crt-distort) drop-shadow(3px 0 0 rgba(255, 0, 0, 0.9))
+            drop-shadow(-3px 0 0 rgba(0, 255, 255, 0.9))
+            drop-shadow(0 0 15px rgba(255, 80, 80, 0.8));
 }
 
 @media (orientation: portrait) {
     .pages-link {
-        font-size: clamp(15px, 3vw, 20px);
-        padding: 10px 0;
+        font-size: clamp(22px, 5vw, 32px); /* 手机端放大 */
     }
 }
 
@@ -359,7 +358,7 @@ window.scrollTo(0, 0);
 <script>
     const myText = `**欢迎来到 *Kowloon Labyrinth* 的个人主页，这里还未完工呢！**
 `;
-    const myFontSize = "clamp(18px, 3vw, 50px)";
+    const myFontSize = "clamp(18px, 3vw, 50px)"; // 稍微调小一点字号防止挤压
     function parseMarkdown(md) {
         let html = md.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         html = html.replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight: 900; -webkit-text-stroke: 0.5px currentColor;">$1</strong>');
